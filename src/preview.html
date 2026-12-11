@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta name="color-scheme" content="light">
+  <title>Form Payload Diff</title>
+  <style>
+* { box-sizing: border-box }
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #17213a; background: #e9edf7; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 85% 0%, #dcd9ff, transparent 63%), #edf0f7; }
+main { width: min(1050px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 32px; }
+.hero { background: #19233d; color: white; border-radius: 22px; padding: clamp(22px, 5vw, 50px); box-shadow: 0 16px 40px #19233d28; }
+.eyebrow { font: 700 .8rem/1.35 ui-monospace, monospace; letter-spacing: .13em; color: #c9c1ff; margin: 0 0 14px; }
+.hero h1 { margin: 0; line-height: 1.06; font-size: clamp(2.15rem, 5vw, 4.1rem); letter-spacing: -.05em; }
+.hero p:not(.eyebrow) { margin: 14px 0 0; max-width: 46rem; color: #d7ddf1; font-size: 1.03rem; line-height: 1.55; }
+.workspace { margin-top: 20px; padding: clamp(14px, 3.5vw, 30px); border-radius: 20px; background: white; border: 1px solid #d6daea; }
+.workspace h2 { margin: 0 0 5px; font-size: 1.24rem; }
+.note { color: #414e65; line-height: 1.5; margin: 4px 0 14px; }
+.cases { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
+button { font: inherit; font-weight: 650; color: #293558; background: #eff1fb; border: 1px solid #c8cde4; min-height: 44px; padding: 8px 13px; border-radius: 9px; cursor: pointer; }
+button:hover { background: #e4e6f9; }
+button[aria-pressed=true] { border-color: #543c9a; background: #ebe4ff; color: #442c84; box-shadow: inset 0 0 0 1px #543c9a; }
+button[type=submit] { color: white; background: #463087; border-color: #463087; margin: 14px 0 0; }
+button[type=submit]:hover { background: #37256b; }
+:focus-visible { outline: 3px solid #6742bd; outline-offset: 3px; }
+.editors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.editors label { display: block; font-size: .92rem; font-weight: 750; margin-bottom: 7px; }
+textarea { width: 100%; padding: 12px; color: #f1f3ff; background: #17213a; border: 1px solid #17213a; border-radius: 10px; height: 190px; resize: vertical; font: .9rem/1.5 ui-monospace, monospace; }
+textarea[aria-invalid=true] { border-color: #a9233c; box-shadow: 0 0 0 2px #a9233c; }
+.report { margin-top: 20px; border-top: 1px solid #d6daea; padding-top: 18px; }
+#result { color: #265746; font-weight: 700; min-height: 1.3em; margin: 6px 0 10px; }
+#result[data-state=diff] { color: #684205; }
+#result[data-state=invalid] { color: #a9233c; }
+#diffs { display: grid; gap: 8px; list-style: none; padding: 0; margin: 0; }
+#diffs li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 12px; border-radius: 9px; background: #f0edf8; color: #31405b; overflow-wrap: anywhere; }
+#diffs code { color: #382174; font-size: .9rem; }
+#diffs strong { color: #30234f; }
+footer { margin: 13px 3px 0; font-size: .86rem; color: #414e65; line-height: 1.45; }
+@media (max-width: 620px) { main { padding-top: 16px; } .editors { grid-template-columns: 1fr; } #diffs li { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">FRONTEND QA / LOCAL DEMO</p>
+      <h1>Form Payload Diff</h1>
+      <p>Two forms can look the same and send different data. Compare the JSON you expected with the payload that actually left the browser.</p>
+    </header>
+    <section class="workspace" aria-labelledby="sample-title">
+      <h2 id="sample-title">Try a regression</h2>
+      <p class="note">Pick a synthetic sample or edit either JSON payload, then compare.</p>
+      <div class="cases" role="group" aria-label="Sample regressions">
+        <button type="button" data-case="omitted" aria-pressed="true">Omitted field</button>
+        <button type="button" data-case="null" aria-pressed="false">Explicit null</button>
+        <button type="button" data-case="empty" aria-pressed="false">Empty string</button>
+      </div>
+      <form id="compare-form">
+        <div class="editors">
+          <div><label for="expected">Expected JSON</label><textarea id="expected" spellcheck="false" autocapitalize="off"></textarea></div>
+          <div><label for="actual">Actual JSON</label><textarea id="actual" spellcheck="false" autocapitalize="off"></textarea></div>
+        </div>
+        <button type="submit">Compare payloads</button>
+      </form>
+      <section class="report" aria-labelledby="results-title">
+        <h2 id="results-title">Result</h2>
+        <p id="result" role="status" aria-atomic="true"></p>
+        <ul id="diffs" aria-label="Payload differences"></ul>
+      </section>
+    </section>
+    <footer>Offline demo. Inputs are never uploaded or saved. Prefer synthetic payloads: field names are visible in the report.</footer>
+  </main>
+  <script>/* bundled demo */</script>
+</body>
+</html>

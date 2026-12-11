@@ -1,0 +1,20 @@
+{
+  "name": "form-payload-diff",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compare what a form was supposed to submit with the JSON it actually sent.",
+  "type": "module",
+  "exports": { ".": { "types": "./dist/diff.d.ts", "import": "./dist/diff.js" } },
+  "scripts": {
+    "build": "node scripts/build.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/diff.test.ts",
+    "test:browser": "node --disable-warning=ExperimentalWarning --test tests/browser.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.60.0",
+    "typescript": "6.0.3"
+  },
+  "engines": { "node": ">=24" }
+}
