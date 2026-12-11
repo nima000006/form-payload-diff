@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Synthetic save profile form</title>
+<h1>Save profile (synthetic fixture)</h1>
+<p>All test cases show the same form.</p>
+<form>
+  <label for="display-name">Display name</label>
+  <input id="display-name" value="Sample User" readonly>
+  <label for="nickname">Nickname</label>
+  <input id="nickname" value="Sam" disabled>
+  <button type="submit">Save</button>
+</form>
+<p id="status" role="status"></p>
+<script>
+document.querySelector('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const mode = new URLSearchParams(location.search).get('case');
+  const profile = { displayName: document.querySelector('#display-name').value };
+  if (mode === 'null') profile.nickname = null;
+  else if (mode === 'empty') profile.nickname = '';
+  else if (mode !== 'omitted') profile.nickname = document.querySelector('#nickname').value;
+  const response = await fetch('/api/profile', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ profile, newsletter: false })
+  });
+  document.querySelector('#status').textContent = response.ok ? 'Saved' : 'Save failed';
+});
+</script>
+</html>
